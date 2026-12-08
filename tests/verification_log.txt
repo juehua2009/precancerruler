@@ -1,0 +1,126 @@
+======================================================================
+STEP 1 -- fixture via the project's own loader (gastric branch of load_axis())
+refs: pc=19938 chrY=65 chrX_esc=153
+attrition: {'space_original': 50229, 'dropped_not_protein_coding': 30895, 'dropped_expression_filter': 7304, 'dropped_sex_chromosome': 89, 'dropped_chrY': 20, 'dropped_chrX_escapee_or_XIST': 69, 'space_clean': 11941}
+[PASS] fixture dimensions -- genes=11941 (expected 11941) samples=30 (expected 30); strata={np.str_('gastric cancer'): 10, np.str_('intestinal metaplasia'): 10, np.str_('gastritis'): 10}
+fixture written: /home/hatch/workspace/precancerruler/tests/fixture/expression_clean.tsv.gz, /home/hatch/workspace/precancerruler/tests/fixture/strata.tsv
+deposited: coords (30, 8), ruler gene_space=11941, class=JUMP-AT-INVASION, adv200=0.16570971652105243
+======================================================================
+STEP 2 -- Python implementation vs deposited reference
+python class=JUMP-AT-INVASION adv_precursor_median=0.16570971652105243
+python-vs-ref coordinates max|diff| per band: {10: 0.0, 20: 0.0, 50: 0.0, 100: 0.0, 200: 4.440892098500626e-16, 500: 2.220446049250313e-16}; overall=4.441e-16
+[PASS] python coordinates vs deposited (all bands) -- overall max|diff|=4.441e-16; per band 10:0.000e+00, 20:0.000e+00, 50:0.000e+00, 100:0.000e+00, 200:4.441e-16, 500:2.220e-16
+  python list up_10: EXACT (ordered, n=10)
+  python list down_10: EXACT (ordered, n=10)
+  python list up_20: EXACT (ordered, n=20)
+  python list down_20: EXACT (ordered, n=20)
+  python list up_50: EXACT (ordered, n=50)
+  python list down_50: EXACT (ordered, n=50)
+  python list up_100: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=2 differing_positions=[(91, 'CCR1', 'LTBP2', 0.5291265388158446, 0.5291265388158446), (92, 'LTBP2', 'CCR1', 0.5291265388158446, 0.5291265388158446)] order_only_swap_of_tied_genes: strict_bit_exact_tie=True max_pair_delta_diff=0.000e+00 tied_within_1e-12=True
+  python list down_100: EXACT (ordered, n=100)
+  python list up_200: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=2 differing_positions=[(91, 'CCR1', 'LTBP2', 0.5291265388158446, 0.5291265388158446), (92, 'LTBP2', 'CCR1', 0.5291265388158446, 0.5291265388158446)] order_only_swap_of_tied_genes: strict_bit_exact_tie=True max_pair_delta_diff=0.000e+00 tied_within_1e-12=True
+  python list down_200: EXACT (ordered, n=200)
+  python list up_500: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=6 differing_positions=[(91, 'CCR1', 'LTBP2', 0.5291265388158446, 0.5291265388158446), (92, 'LTBP2', 'CCR1', 0.5291265388158446, 0.5291265388158446), (447, 'CDC42EP2', 'NDN', 0.33977053848086425, 0.33977053848086425), (448, 'NDN', 'CDC42EP2', 0.33977053848086425, 0.33977053848086425), (456, 'TAGAP', 'MMD', 0.3375177958294949, 0.3375177958294949), (457, 'MMD', 'TAGAP', 0.3375177958294949, 0.3375177958294949)] order_only_swap_of_tied_genes: strict_bit_exact_tie=True max_pair_delta_diff=0.000e+00 tied_within_1e-12=True
+  python list down_500: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=6 differing_positions=[(344, 'EYA2', 'ALDH6A1', -0.35475253328866935, -0.35475253328866935), (345, 'ALDH6A1', 'EYA2', -0.35475253328866935, -0.35475253328866935), (394, 'CLIC6', 'DQX1', -0.3351143120341681, -0.33511431203416797), (395, 'DQX1', 'CLIC6', -0.33511431203416797, -0.3351143120341681), (434, 'ZG16B', 'NR0B2', -0.3188593920107194, -0.3188593920107194), (435, 'NR0B2', 'ZG16B', -0.3188593920107194, -0.3188593920107194)] order_only_swap_of_tied_genes: strict_bit_exact_tie=False max_pair_delta_diff=1.110e-16 tied_within_1e-12=True
+[FAIL] python ruler lists vs deposited (ordered, all bands) -- strict ordered equality; see per-band lines above
+[PASS] python ruler lists vs deposited (set equality + tie analysis) -- set_exact_all_bands=True all_order_differences_are_delta_ties_within_1e-12=True (symdiff=0 everywhere; per-band lines give strict bit-exactness per pair -- all pairs are bit-exact ties except CLIC6/DQX1 in down_500, whose recomputed deltas differ by ~1.4e-16, one ulp, while the deposited delta ties them; see log)
+python-vs-ref delta max|diff|=6.661e-16 (genes aligned=11941)
+[PASS] python delta vs deposited delta_meanPCT -- max|diff|=6.661e-16
+python-vs-ref stratum medians max|diff|=0.000e+00
+[PASS] python stratum medians vs deposited -- max|diff|=0.000e+00
+[PASS] python shape class vs deposited -- python=JUMP-AT-INVASION deposited=JUMP-AT-INVASION adv200 python=0.16570971652105243 deposited=0.16570971652105243 (expected ~0.166)
+  invariant band10: pool0_median=-3.176712365382528e-17 pool1_median=1
+  invariant band20: pool0_median=-3.4043948216044839e-17 pool1_median=1
+  invariant band50: pool0_median=0 pool1_median=1
+  invariant band100: pool0_median=-4.0115480381963664e-17 pool1_median=1
+  invariant band200: pool0_median=0 pool1_median=1
+  invariant band500: pool0_median=0 pool1_median=1
+[PASS] python invariants: pool median coordinates 0 and 1 at every band (tol 1e-8) -- band10: pool0_median=-3.176712365382528e-17 pool1_median=1; band20: pool0_median=-3.4043948216044839e-17 pool1_median=1; band50: pool0_median=0 pool1_median=1; band100: pool0_median=-4.0115480381963664e-17 pool1_median=1; band200: pool0_median=0 pool1_median=1; band500: pool0_median=0 pool1_median=1 [note: pool0 medians at bands 10/20/100 are ~-3e-17, not bit-exact 0 -- the identical values appear in the deposited results.json medians, i.e. this is the reference's own floating-point residue]
+
+======================================================================
+STEP 3 -- R implementation vs deposited reference and vs Python
+Rscript: /home/hatch/workspace/tools/env-decontx/bin/Rscript
+running: /home/hatch/workspace/tools/env-decontx/bin/Rscript /home/hatch/workspace/precancerruler/tests/verify_implementations.R /home/hatch/workspace/precancerruler/tests/fixture/expression_clean.tsv.gz /home/hatch/workspace/precancerruler/tests/fixture/strata.tsv /home/hatch/workspace/precancerruler/tests/r_verify_out /home/hatch/workspace/precancerruler/R/precancer_ruler.R /home/hatch/workspace/precancerruler/R/precancer_ruler_null.R
+R driver done
+
+[PASS] R driver ran successfully -- returncode=0
+R-vs-ref coordinates max|diff| per band: {10: 4.440892098500626e-15, 20: 3.1086244689504383e-15, 50: 4.6629367034256575e-15, 100: 4.6629367034256575e-15, 200: 3.9968028886505635e-15, 500: 5.10702591327572e-15}; overall=5.107e-15
+R-vs-python coordinates max|diff| per band: {10: 4.440892098500626e-15, 20: 3.1086244689504383e-15, 50: 4.6629367034256575e-15, 100: 4.6629367034256575e-15, 200: 4.440892098500626e-15, 500: 5.10702591327572e-15}; overall=5.107e-15
+[PASS] R coordinates vs deposited (all bands) -- overall=5.107e-15; per band 10:4.441e-15, 20:3.109e-15, 50:4.663e-15, 100:4.663e-15, 200:3.997e-15, 500:5.107e-15
+[PASS] R coordinates vs Python coordinates (all bands) -- overall=5.107e-15; per band 10:4.441e-15, 20:3.109e-15, 50:4.663e-15, 100:4.663e-15, 200:4.441e-15, 500:5.107e-15
+  R list up_10: EXACT (ordered, n=10)
+  R list down_10: EXACT (ordered, n=10)
+  R list up_20: EXACT (ordered, n=20)
+  R list down_20: EXACT (ordered, n=20)
+  R list up_50: EXACT (ordered, n=50)
+  R list down_50: EXACT (ordered, n=50)
+  R list up_100: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=2 differing_positions=[(91, 'CCR1', 'LTBP2', 0.529126538815845, 0.529126538815845), (92, 'LTBP2', 'CCR1', 0.529126538815845, 0.529126538815845)] order_only_swap_of_tied_genes: strict_bit_exact_tie=True max_pair_delta_diff=0.000e+00 tied_within_1e-12=True
+  R list down_100: EXACT (ordered, n=100)
+  R list up_200: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=2 differing_positions=[(91, 'CCR1', 'LTBP2', 0.529126538815845, 0.529126538815845), (92, 'LTBP2', 'CCR1', 0.529126538815845, 0.529126538815845)] order_only_swap_of_tied_genes: strict_bit_exact_tie=True max_pair_delta_diff=0.000e+00 tied_within_1e-12=True
+  R list down_200: EXACT (ordered, n=200)
+  R list up_500: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=6 differing_positions=[(91, 'CCR1', 'LTBP2', 0.529126538815845, 0.529126538815845), (92, 'LTBP2', 'CCR1', 0.529126538815845, 0.529126538815845), (350, 'CCL2', 'TM4SF20', 0.374868101499037, 0.374868101499037), (351, 'TM4SF20', 'CCL2', 0.374868101499037, 0.374868101499037), (447, 'CDC42EP2', 'NDN', 0.339770538480864, 0.339770538480864), (448, 'NDN', 'CDC42EP2', 0.339770538480864, 0.339770538480864)] order_only_swap_of_tied_genes: strict_bit_exact_tie=True max_pair_delta_diff=0.000e+00 tied_within_1e-12=True
+  R list down_500: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=4 differing_positions=[(344, 'EYA2', 'ALDH6A1', -0.354752533288669, -0.354752533288669), (345, 'ALDH6A1', 'EYA2', -0.354752533288669, -0.354752533288669), (394, 'CLIC6', 'DQX1', -0.335114312034168, -0.335114312034168), (395, 'DQX1', 'CLIC6', -0.335114312034168, -0.335114312034168)] order_only_swap_of_tied_genes: strict_bit_exact_tie=True max_pair_delta_diff=0.000e+00 tied_within_1e-12=True
+[FAIL] R ruler lists vs deposited (ordered, all bands) -- strict ordered equality; see per-band lines above
+[PASS] R ruler lists vs deposited (set equality + tie analysis) -- set_exact_all_bands=True all_order_differences_are_exact_delta_ties=True
+  R-vs-python list up_10: EXACT (ordered, n=10)
+  R-vs-python list down_10: EXACT (ordered, n=10)
+  R-vs-python list up_20: EXACT (ordered, n=20)
+  R-vs-python list down_20: EXACT (ordered, n=20)
+  R-vs-python list up_50: EXACT (ordered, n=50)
+  R-vs-python list down_50: EXACT (ordered, n=50)
+  R-vs-python list up_100: EXACT (ordered, n=100)
+  R-vs-python list down_100: EXACT (ordered, n=100)
+  R-vs-python list up_200: EXACT (ordered, n=200)
+  R-vs-python list down_200: EXACT (ordered, n=200)
+  R-vs-python list up_500: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=4 differing_positions=[(350, 'CCL2', 'TM4SF20', 0.374868101499037, 0.374868101499037), (351, 'TM4SF20', 'CCL2', 0.374868101499037, 0.374868101499037), (456, 'MMD', 'TAGAP', 0.337517795829495, 0.337517795829495), (457, 'TAGAP', 'MMD', 0.337517795829495, 0.337517795829495)] order_only_swap_of_tied_genes: strict_bit_exact_tie=True max_pair_delta_diff=0.000e+00 tied_within_1e-12=True
+  R-vs-python list down_500: NOT ORDER-EXACT symdiff_size=0 symdiff=[] n_differing_positions=2 differing_positions=[(434, 'NR0B2', 'ZG16B', -0.318859392010719, -0.318859392010719), (435, 'ZG16B', 'NR0B2', -0.318859392010719, -0.318859392010719)] order_only_swap_of_tied_genes: strict_bit_exact_tie=True max_pair_delta_diff=0.000e+00 tied_within_1e-12=True
+[FAIL] R ruler lists vs Python lists (ordered, all bands) -- strict ordered equality; see per-band lines above
+[PASS] R ruler lists vs Python lists (set equality + tie analysis) -- set_exact_all_bands=True all_order_differences_are_exact_delta_ties=True
+[PASS] R delta vs deposited delta_meanPCT -- max|diff|=7.216e-16
+R-vs-ref stratum medians max|diff|=5.829e-16; R class=JUMP-AT-INVASION
+[PASS] R stratum medians vs deposited -- max|diff|=5.829e-16
+[PASS] R shape class vs deposited -- R=JUMP-AT-INVASION deposited=JUMP-AT-INVASION adv200 R=0.16570971652105268
+======================================================================
+STEP 4 -- null modules smoke-verification (single gastric axis, k=1, n_perm=50, seed=20261206)
+python observed_core_counts k=1: up=200 down=200
+python null up: observed=200 null_mean=200.0 null_median=200.0 p_empirical_plus1=1.0
+[PASS] python null p in [1/51, 1] (up) -- p=1.0
+python null down: observed=200 null_mean=200.0 null_median=200.0 p_empirical_plus1=1.0
+[PASS] python null p in [1/51, 1] (down) -- p=1.0
+R observed_core_counts k=1: up=200 down=200
+[PASS] observed_core_counts identical across languages (k=1) -- python up/down=200/200 R up/down=200/200 (expected 200/200)
+null up: python observed=200 null_mean=200.0 p=1.0 | R observed=200 null_mean=200 p=1 (null summaries differ across languages: different RNG streams -- expected)
+[PASS] null observed identical across languages (up) -- python=200 R=200
+[PASS] R null p in [1/51, 1] (up) -- p=1
+null down: python observed=200 null_mean=200.0 p=1.0 | R observed=200 null_mean=200 p=1 (null summaries differ across languages: different RNG streams -- expected)
+[PASS] null observed identical across languages (down) -- python=200 R=200
+[PASS] R null p in [1/51, 1] (down) -- p=1
+======================================================================
+SUMMARY
+[PASS] fixture dimensions -- genes=11941 (expected 11941) samples=30 (expected 30); strata={np.str_('gastric cancer'): 10, np.str_('intestinal metaplasia'): 10, np.str_('gastritis'): 10}
+[PASS] python coordinates vs deposited (all bands) -- overall max|diff|=4.441e-16; per band 10:0.000e+00, 20:0.000e+00, 50:0.000e+00, 100:0.000e+00, 200:4.441e-16, 500:2.220e-16
+[FAIL] python ruler lists vs deposited (ordered, all bands) -- strict ordered equality; see per-band lines above
+[PASS] python ruler lists vs deposited (set equality + tie analysis) -- set_exact_all_bands=True all_order_differences_are_delta_ties_within_1e-12=True (symdiff=0 everywhere; per-band lines give strict bit-exactness per pair -- all pairs are bit-exact ties except CLIC6/DQX1 in down_500, whose recomputed deltas differ by ~1.4e-16, one ulp, while the deposited delta ties them; see log)
+[PASS] python delta vs deposited delta_meanPCT -- max|diff|=6.661e-16
+[PASS] python stratum medians vs deposited -- max|diff|=0.000e+00
+[PASS] python shape class vs deposited -- python=JUMP-AT-INVASION deposited=JUMP-AT-INVASION adv200 python=0.16570971652105243 deposited=0.16570971652105243 (expected ~0.166)
+[PASS] python invariants: pool median coordinates 0 and 1 at every band (tol 1e-8) -- band10: pool0_median=-3.176712365382528e-17 pool1_median=1; band20: pool0_median=-3.4043948216044839e-17 pool1_median=1; band50: pool0_median=0 pool1_median=1; band100: pool0_median=-4.0115480381963664e-17 pool1_median=1; band200: pool0_median=0 pool1_median=1; band500: pool0_median=0 pool1_median=1 [note: pool0 medians at bands 10/20/100 are ~-3e-17, not bit-exact 0 -- the identical values appear in the deposited results.json medians, i.e. this is the reference's own floating-point residue]
+[PASS] R driver ran successfully -- returncode=0
+[PASS] R coordinates vs deposited (all bands) -- overall=5.107e-15; per band 10:4.441e-15, 20:3.109e-15, 50:4.663e-15, 100:4.663e-15, 200:3.997e-15, 500:5.107e-15
+[PASS] R coordinates vs Python coordinates (all bands) -- overall=5.107e-15; per band 10:4.441e-15, 20:3.109e-15, 50:4.663e-15, 100:4.663e-15, 200:4.441e-15, 500:5.107e-15
+[FAIL] R ruler lists vs deposited (ordered, all bands) -- strict ordered equality; see per-band lines above
+[PASS] R ruler lists vs deposited (set equality + tie analysis) -- set_exact_all_bands=True all_order_differences_are_exact_delta_ties=True
+[FAIL] R ruler lists vs Python lists (ordered, all bands) -- strict ordered equality; see per-band lines above
+[PASS] R ruler lists vs Python lists (set equality + tie analysis) -- set_exact_all_bands=True all_order_differences_are_exact_delta_ties=True
+[PASS] R delta vs deposited delta_meanPCT -- max|diff|=7.216e-16
+[PASS] R stratum medians vs deposited -- max|diff|=5.829e-16
+[PASS] R shape class vs deposited -- R=JUMP-AT-INVASION deposited=JUMP-AT-INVASION adv200 R=0.16570971652105268
+[PASS] python null p in [1/51, 1] (up) -- p=1.0
+[PASS] python null p in [1/51, 1] (down) -- p=1.0
+[PASS] observed_core_counts identical across languages (k=1) -- python up/down=200/200 R up/down=200/200 (expected 200/200)
+[PASS] null observed identical across languages (up) -- python=200 R=200
+[PASS] R null p in [1/51, 1] (up) -- p=1
+[PASS] null observed identical across languages (down) -- python=200 R=200
+[PASS] R null p in [1/51, 1] (down) -- p=1
+TOTAL: 22/25 checks passed
+OVERALL: FAIL

@@ -1,0 +1,5 @@
+name: "precancer_ruler"
+title: "PrecancerRuler"
+description: "Build endpoint-anchored expression trajectory axes for precursor-to-cancer sequences under one frozen construction, with blinded sampling-context labels and a label-permutation null for gene sharing, when placing a new cancer's precursor on a comparable ruler."
+category: "Work and knowledge"
+include_in_prompt: false
